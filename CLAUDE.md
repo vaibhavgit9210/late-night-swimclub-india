@@ -2,19 +2,32 @@
 
 Always-on archive TV with free Indian film and cartoons, in English and Hindi, after SPELUNKR's Late Nite Swimclub. Repo `vaibhavgit9210/late-night-swimclub-india`, live at https://vaibhavkumar.is-a.dev/late-night-swimclub-india/ (Pages from `gh-pages`: push BOTH `main` and `main:gh-pages`).
 
-- `index.html`: the whole site. CSS, words in both languages, player, timetable, guide and pixel art, with the one font and the icons inlined. No build step, edit it directly.
+- `index.html`: the whole site. CSS, words in both languages, player, timetable, guide and pixel art, with the four fonts and the icons inlined. No build step, edit it directly.
 - `lineup.js`: `TAPES` (what each film is and which files it is made of), `CHANNELS`, `BUMPS` (the cards between programmes). The format is explained at the top of the file.
 - `tools/check.mjs`: timetable invariants, both languages complete, year rule; with `tapes` it also checks every file on archive.org and dsource.in. Run it after any lineup change.
+- `tools/hindi-fonts.py`: makes the two Hindi pixel fonts and puts them into `index.html`. Only needed to change the letters themselves, they already hold all of Hindi.
 - `icon.svg`, `og.png`, `docs/`: made from the page itself.
 
 ## Look and words (the owner's feedback, 23 Dec 2026)
 
-Version 1 had a pixel art stepwell behind a wooden TV, a knob panel and a button called DUBKI. The verdict: the background is noisy, nobody understands DUBKI, make the site easy. So:
+Version 1 had a pixel art stepwell behind a wooden TV, a knob panel and a button called DUBKI. The verdict: the background is noisy, nobody understands DUBKI, make the site easy. Version 2 fixed that but also moved the words to the smooth system font. The verdict: "font are too crisp i was happy with the 8bit quality". So:
 
-- Plain flat background, nothing decorative behind or beside the picture. Pixel art only as small channel icons and the logo.
+- Plain flat background, nothing decorative behind or beside the picture. Pixel art only as small channel icons, button signs and the logo.
+- **All lettering is pixel type, in both languages.** See Lettering.
 - Every button says what it does in plain words, in both languages. The random channel is **Surprise me / कुछ भी चला दो**.
 - Short everyday words. Hindi must not guess the viewer's gender.
 - Anything new needs an English and a Hindi text: `W` and `HOW` in `index.html`, `th`/`dh`/`byh` on a tape, `hi`/`hiTag` on a channel, `hi` on a card. `tools/check.mjs` fails if one is missing.
+- The footer says "Inspired by SPELUNKR's Late Nite Swimclub" in both languages. The owner asked for it, keep it.
+
+## Lettering
+
+- `--big` is Jersey with NiteBig for Hindi: headings, buttons, channel names, numbers. Sizes `--b1` 18.667px, `--b2` 28px, `--b3` 37.333px.
+- `--txt` is Handjet with NiteText for Hindi: everything else, at 17px or 25.5px.
+- At those sizes one font pixel is 1, 1.5 or 2 screen pixels. Any other size smears, so do not invent one. Text over the picture grows in the same steps, with `round()`.
+- On the Hindi page the Hindi font comes first in the stack, so that spaces and line heights are its own. NiteText has one weight: bold words inside Hindi text switch to `--big`.
+- The English fonts were cut down to ASCII plus `· × é ₹ ‘ ’ “ ” … −`. Any other character falls back to a smooth font and stands out.
+- Button signs are `SIGN` in `index.html`: nine rows of nine, in the colour of the text beside them.
+- Khand, the source of NiteBig, draws `ब्ज़` as a blob. Write सब्जी, without the dot.
 
 ## Timetable
 

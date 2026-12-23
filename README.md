@@ -66,4 +66,6 @@ Before adding anything:
 
 ## Credits
 
-The idea of an always-on archive TV is [SPELUNKR's Late Nite Swimclub](https://spelunkr.tv/late-nite-swimclub). This one is written from scratch: code, pixel art, words. Font for the name and the channel numbers: Jersey 10, SIL OFL (`licenses/`).
+The idea of an always-on archive TV is [SPELUNKR's Late Nite Swimclub](https://spelunkr.tv/late-nite-swimclub). This one is written from scratch: code, pixel art, words.
+
+The English lettering is Jersey 10 and Handjet. The two Hindi pixel fonts were made for this site out of Khand and Mukta, with `tools/hindi-fonts.py`. All of them are under the SIL Open Font License (`licenses/`).

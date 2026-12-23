@@ -1,4 +1,4 @@
-// node tools/check.mjs         timetable: no gaps, every tape once a round, repeats far apart; both languages complete; which films join next January
+// node tools/check.mjs         timetable: no gaps, every tape once a round, repeats far apart; both languages complete and drawable; which films join next January
 // node tools/check.mjs tapes   also asks archive.org and dsource.in whether every file is still there, and as long as lineup.js says
 import fs from 'node:fs';
 const read=f=>fs.readFileSync(new URL('../'+f,import.meta.url),'utf8');
@@ -22,11 +22,14 @@ console.log(`on air: ${on.size} of ${Object.keys(TAPES).length} tapes. Joining o
 for(const k of on)if(TAPES[k].y>YEAR-61&&!TAPES[k].cc)fail(`${k} (${TAPES[k].y}) is not free yet`);
 
 const hindi=/[\u0900-\u097f]/,dash=/[\u2013\u2014]/;
+const odd=/[^\n -~\u00a0\u0900-\u097f\u00b7\u00d7\u00e9\u20b9\u2018\u2019\u201c\u201d\u2026\u2212]|\u092c\u094d\u091c\u093c/;          // what the pixel fonts do not have, or draw badly (see Lettering in CLAUDE.md)
+const drawn=(k,...w)=>{const o=w.join('').match(odd);if(o)fail(`${k}: the pixel fonts cannot draw "${o[0]}"`)};
 for(const [k,t] of Object.entries(TAPES)){
   if(!t.t||!t.th||!t.d||!t.dh||!hindi.test(t.dh)||!!t.by!==!!t.byh)fail(`${k}: words missing in one language`);
   if(dash.test([t.t,t.th,t.d,t.dh].join()))fail(`${k}: long dash`);
+  drawn(k,t.t,t.th,t.d,t.dh,t.by,t.byh);
 }
-for(const x of [...CHANNELS.map(c=>[c.en,c.hi,c.enTag,c.hiTag]),...BUMPS.map(b=>[b.en,b.hi])])if(x.some(w=>!w)||dash.test(x.join()))fail(`words: ${x[0]}`);
+for(const x of [...CHANNELS.map(c=>[c.en,c.hi,c.enTag,c.hiTag]),...BUMPS.map(b=>[b.en,b.hi])]){if(x.some(w=>!w)||dash.test(x.join()))fail(`words: ${x[0]}`);drawn(x[0],...x)}
 
 if(process.argv[2]==='tapes'){
   const sec=x=>String(x||0).split(':').reduce((a,b)=>a*60+ +b,0),keys=Object.keys(TAPES),meta={};
