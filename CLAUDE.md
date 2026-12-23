@@ -54,7 +54,7 @@ Test hooks: `?at=2026-12-24T22:00` starts the station clock there (`?at=2027-01-
 
 1. First released in India at least 61 calendar years ago (the page does the sum), or openly licensed by the owner. Foreign cartoons must also be out of copyright in the United States.
 2. No streaming rips, no modern restorations with new music, no tape that itself forbids transmission.
-3. No copy recorded off TV with a channel's logo on it (broadcasters have their own 25 year right, section 37). Marks of old DVD companies are fine.
+3. No copy recorded off TV with a channel's logo on it (broadcasters have their own 25 year right, section 37). Marks of old DVD companies are fine, and so is the small coloured फ़ि on government films: it looks like the Films Division's own logo.
 4. **Look at frames from the middle before adding anything.** archive.org titles lie: `dli.MoI.films.001186`, "Yoga for Health (1950)", is a modern advert with today's actors; newsreel 236 contains 1971 material. Old DVD copies often hide adverts inside the first or last file: trim with `[name, in, out]`.
 
 Rejected on purpose, do not add back: NPTEL Artificial Intelligence and Computer Networks (they say "transmission strictly prohibited" on screen), Hunterwali (1988), Azaad (that copy is the 1978 film), Nagarik (released 1977), restored copies of A Throw of Dice and Prem Sanyas, Kanoon (first reel missing), Parasakthi (120 of 188 minutes). Cartoons: Little Nemo 1911 and several others for racial caricature; Betty Boop's Snow White, Rudolph and Boo Bop because I could not confirm they are free; anything modern such as Motu Patlu or Doraemon is owned and stays out.
